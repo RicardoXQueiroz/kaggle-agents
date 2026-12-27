@@ -114,9 +114,9 @@
     "bmi_category"
   ],
   "target_column": "health_condition",
-  "current_model_id": "ab60cfbe",
-  "current_model_path": "models/model_ab60cfbe.joblib",
-  "cv_score": 0.9475369711459614,
+  "current_model_id": "ee1384ae",
+  "current_model_path": "models/model_ee1384ae.joblib",
+  "cv_score": 0.9472224963480237,
   "cv_history": [
     {
       "model_id": "c020e7ad",
@@ -11227,6 +11227,36 @@
         "max_depth": -1,
         "num_leaves": 31
       }
+    },
+    {
+      "model_id": "da97919d",
+      "cv_score": 0.9474541905863317,
+      "params": {
+        "n_estimators": 600,
+        "learning_rate": 0.03,
+        "max_depth": -1,
+        "num_leaves": 31
+      }
+    },
+    {
+      "model_id": "9fc2d174",
+      "cv_score": 0.9471812780684121,
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "num_leaves": 15
+      }
+    },
+    {
+      "model_id": "ee1384ae",
+      "cv_score": 0.9472224963480237,
+      "params": {
+        "n_estimators": 800,
+        "learning_rate": 0.02,
+        "max_depth": 6,
+        "num_leaves": 63
+      }
     }
   ],
   "best_cv_score": 0.9495961326497472,
@@ -18981,12 +19011,33 @@
       "local_cv_score": 0.9475369711459614,
       "public_score": null,
       "message": "model=ab60cfbe cv=0.9475"
+    },
+    {
+      "timestamp": "2026-12-27T04:12:36.346950",
+      "model_id": "da97919d",
+      "local_cv_score": 0.9474541905863317,
+      "public_score": null,
+      "message": "model=da97919d cv=0.9475"
+    },
+    {
+      "timestamp": "2026-12-27T04:24:46.541480",
+      "model_id": "9fc2d174",
+      "local_cv_score": 0.9471812780684121,
+      "public_score": null,
+      "message": "model=9fc2d174 cv=0.9472"
+    },
+    {
+      "timestamp": "2026-12-27T04:41:39.889815",
+      "model_id": "ee1384ae",
+      "local_cv_score": 0.9472224963480237,
+      "public_score": null,
+      "message": "model=ee1384ae cv=0.9472"
     }
   ],
-  "predictions_path": "models/predictions_ab60cfbe.csv",
+  "predictions_path": "models/predictions_ee1384ae.csv",
   "leaderboard_position": null,
   "leaderboard_total": 3355,
-  "best_public_score": 0.94745,
+  "best_public_score": 0.94724,
   "target_percentile": 0.2,
   "iteration": 11,
   "max_iterations": 25,
@@ -38986,6 +39037,60 @@
     "[21:59:49] --- iteração 11 ---",
     "[21:59:49] [monitor] consultando leaderboard",
     "[21:59:49] [monitor] score 0.94745 fora do top 20 — posição exata desconhecida, mas certamente não está no topo do ranking ainda",
-    "[21:59:49] [orchestrator] 3 tentativas sem melhora (paciência=3). Parando — modelo atual provavelmente já é o melhor que essa abordagem consegue."
+    "[21:59:49] [orchestrator] 3 tentativas sem melhora (paciência=3). Parando — modelo atual provavelmente já é o melhor que essa abordagem consegue.",
+    "[03:58:21] --- iteração 1 ---",
+    "[03:58:21] [data_collector] baixando dados de 'playground-series-s6e7'",
+    "[03:58:23] [data_collector] EDA: {'n_rows': 690088, 'n_cols': 15, 'columns': ['id', 'health_condition', 'sleep_duration', 'heart_rate', 'bmi', 'calorie_expenditure', 'step_count', 'exercise_duration', 'water_intake', 'diet_type', 'stress_level', 'sleep_quality', 'physical_activity_level', 'smoking_alcohol', 'gender'], 'dtypes': {'id': 'int64', 'health_condition': 'str', 'sleep_duration': 'float64', 'heart_rate': 'float64', 'bmi': 'float64', 'calorie_expenditure': 'float64', 'step_count': 'float64', 'exercise_duration': 'float64', 'water_intake': 'float64', 'diet_type': 'str', 'stress_level': 'str', 'sleep_quality': 'str', 'physical_activity_level': 'str', 'smoking_alcohol': 'str', 'gender': 'str'}, 'null_pct': {'id': 0.0, 'health_condition': 0.0, 'sleep_duration': 11.01, 'heart_rate': 1.14, 'bmi': 2.01, 'calorie_expenditure': 7.66, 'step_count': 2.02, 'exercise_duration': 1.0, 'water_intake': 6.3, 'diet_type': 1.0, 'stress_level': 12.0, 'sleep_quality': 8.45, 'physical_activity_level': 5.31, 'smoking_alcohol': 4.14, 'gender': 3.1}}",
+    "[03:58:23] --- iteração 2 ---",
+    "[03:58:23] [modeler] preparando features",
+    "[03:58:24] [modeler] 14 features numéricas + 7 categóricas (29 colunas após encoding)",
+    "[03:58:24] --- iteração 3 ---",
+    "[03:58:24] [modeler] treinando modelo com cross-validation, params={'n_estimators': 600, 'learning_rate': 0.03, 'max_depth': -1, 'num_leaves': 31}",
+    "[04:01:08] [modeler] fold 0: score=0.9484",
+    "[04:03:56] [modeler] fold 1: score=0.9449",
+    "[04:06:45] [modeler] fold 2: score=0.9477",
+    "[04:09:32] [modeler] fold 3: score=0.9462",
+    "[04:12:15] [modeler] fold 4: score=0.9500",
+    "[04:12:16] [modeler] modelo da97919d treinado, cv_score médio=0.9475 (melhor até agora=0.9496, sem melhora há 1 tentativa(s))",
+    "[04:12:16] --- iteração 4 ---",
+    "[04:12:16] [modeler] gerando predictions no test set",
+    "[04:12:33] [submitter] formatando submissão do modelo da97919d",
+    "[04:12:36] [submitter] enviado: model=da97919d cv=0.9475",
+    "[04:12:36] --- iteração 5 ---",
+    "[04:12:36] [monitor] consultando leaderboard",
+    "[04:12:37] [monitor] score 0.94822 fora do top 20 — posição exata desconhecida, mas certamente não está no topo do ranking ainda",
+    "[04:12:37] [orchestrator] meta não atingida, retreinando com ajuste",
+    "[04:12:37] --- iteração 6 ---",
+    "[04:12:37] [modeler] treinando modelo com cross-validation, params={'n_estimators': 300, 'learning_rate': 0.05, 'max_depth': 4, 'num_leaves': 15}",
+    "[04:14:57] [modeler] fold 0: score=0.9482",
+    "[04:17:22] [modeler] fold 1: score=0.9446",
+    "[04:19:48] [modeler] fold 2: score=0.9474",
+    "[04:22:11] [modeler] fold 3: score=0.9459",
+    "[04:24:31] [modeler] fold 4: score=0.9498",
+    "[04:24:32] [modeler] modelo 9fc2d174 treinado, cv_score médio=0.9472 (melhor até agora=0.9496, sem melhora há 2 tentativa(s))",
+    "[04:24:32] --- iteração 7 ---",
+    "[04:24:32] [modeler] gerando predictions no test set",
+    "[04:24:43] [submitter] formatando submissão do modelo 9fc2d174",
+    "[04:24:46] [submitter] enviado: model=9fc2d174 cv=0.9472",
+    "[04:24:46] --- iteração 8 ---",
+    "[04:24:46] [monitor] consultando leaderboard",
+    "[04:24:47] [monitor] score 0.94787 fora do top 20 — posição exata desconhecida, mas certamente não está no topo do ranking ainda",
+    "[04:24:47] [orchestrator] meta não atingida, retreinando com ajuste",
+    "[04:24:47] --- iteração 9 ---",
+    "[04:24:47] [modeler] treinando modelo com cross-validation, params={'n_estimators': 800, 'learning_rate': 0.02, 'max_depth': 6, 'num_leaves': 63}",
+    "[04:27:58] [modeler] fold 0: score=0.9482",
+    "[04:31:17] [modeler] fold 1: score=0.9445",
+    "[04:34:32] [modeler] fold 2: score=0.9473",
+    "[04:37:49] [modeler] fold 3: score=0.9458",
+    "[04:41:04] [modeler] fold 4: score=0.9503",
+    "[04:41:04] [modeler] modelo ee1384ae treinado, cv_score médio=0.9472 (melhor até agora=0.9496, sem melhora há 3 tentativa(s))",
+    "[04:41:05] --- iteração 10 ---",
+    "[04:41:05] [modeler] gerando predictions no test set",
+    "[04:41:37] [submitter] formatando submissão do modelo ee1384ae",
+    "[04:41:39] [submitter] enviado: model=ee1384ae cv=0.9472",
+    "[04:41:39] --- iteração 11 ---",
+    "[04:41:39] [monitor] consultando leaderboard",
+    "[04:41:40] [monitor] score 0.94724 fora do top 20 — posição exata desconhecida, mas certamente não está no topo do ranking ainda",
+    "[04:41:40] [orchestrator] 3 tentativas sem melhora (paciência=3). Parando — modelo atual provavelmente já é o melhor que essa abordagem consegue."
   ]
 }
